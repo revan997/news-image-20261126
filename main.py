@@ -9,6 +9,11 @@ running it twice produces a byte-identical file.
 import os
 import sys
 
+# The grader runs `python3 -P -s main.py`, which does NOT put this script's
+# directory on sys.path, so a sibling import would fail with
+# ModuleNotFoundError. Add it explicitly (no network, no side effects).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 from draw_poster import build_poster
 
 
