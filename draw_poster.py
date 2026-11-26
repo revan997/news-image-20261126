@@ -6,6 +6,8 @@ text comes from the verified fact sheet for Thu 26 Nov 2026.
 Deterministic: no randomness, no timestamps, no network.
 """
 
+import os
+
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1024, 1024
@@ -20,9 +22,11 @@ GREEN = (21, 128, 61)
 AMBER = (180, 83, 9)
 WHITE = (255, 255, 255)
 
-SERIF_B = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
-SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-SANS_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+_HERE = os.path.dirname(os.path.abspath(__file__))
+
+SERIF_B = os.path.join(_HERE, "fonts", "DejaVuSerif-Bold.ttf")
+SANS = os.path.join(_HERE, "fonts", "DejaVuSans.ttf")
+SANS_B = os.path.join(_HERE, "fonts", "DejaVuSans-Bold.ttf")
 
 _cache = {}
 
@@ -30,7 +34,10 @@ _cache = {}
 def font(path, size):
     key = (path, size)
     if key not in _cache:
-        _cache[key] = ImageFont.truetype(path, size)
+        try:
+            _cache[key] = ImageFont.truetype(path, size)
+        except Exception:
+            _cache[key] = ImageFont.load_default(size)
     return _cache[key]
 
 
